@@ -25,4 +25,4 @@ ssh plex-server 'cd ~/wishlist && docker compose -f deploy/docker-compose.yml up
 
 echo "Deployed!"
 echo "  Instance 1: http://plex-server:8089/"
-echo "  Instance 2: http://plex-server:8090/"
+echo "  Instance 2: http://plex-server:8091/"

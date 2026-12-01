@@ -20,7 +20,7 @@ services:
     container_name: wishlist-web-2
     restart: unless-stopped
     ports:
-      - "${WISHLIST_PORT_2:-8090}:3000"
+      - "${WISHLIST_PORT_2:-8091}:3000"
     environment:
       - NODE_ENV=production
       - CHROME_EXECUTABLE_PATH=/usr/bin/chromium
