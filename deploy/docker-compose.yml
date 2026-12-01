@@ -17,9 +17,6 @@ services:
 
   web-2:
     image: wishlist-web:latest
-    build:
-      context: ..
-      dockerfile: Dockerfile
     container_name: wishlist-web-2
     restart: unless-stopped
     ports:
