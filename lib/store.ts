@@ -520,7 +520,13 @@ async function ensureStoreFile(): Promise<void> {
 		await fs.access(DATA_FILE);
 	} catch {
 		await fs.mkdir(DATA_DIR, { recursive: true });
-		await fs.writeFile(DATA_FILE, JSON.stringify(SEED_ITEMS, null, 2), "utf-8");
+		const initialItems =
+			process.env.WISHLIST_EMPTY_SEED === "true" ? [] : SEED_ITEMS;
+		await fs.writeFile(
+			DATA_FILE,
+			JSON.stringify(initialItems, null, 2),
+			"utf-8",
+		);
 	}
 }
 

@@ -1,5 +1,6 @@
 services:
   web:
+    image: wishlist-web:latest
     build:
       context: ..
       dockerfile: Dockerfile
@@ -13,3 +14,20 @@ services:
       - NEXT_TELEMETRY_DISABLED=1
     volumes:
       - ../data:/app/data
+
+  web-2:
+    image: wishlist-web:latest
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    container_name: wishlist-web-2
+    restart: unless-stopped
+    ports:
+      - "${WISHLIST_PORT_2:-8090}:3000"
+    environment:
+      - NODE_ENV=production
+      - CHROME_EXECUTABLE_PATH=/usr/bin/chromium
+      - NEXT_TELEMETRY_DISABLED=1
+      - WISHLIST_EMPTY_SEED=true
+    volumes:
+      - ../data-2:/app/data

@@ -13,13 +13,16 @@ rsync -az --delete \
   --exclude '.next' \
   --exclude '.git' \
   --exclude 'data' \
+  --exclude 'data-2' \
   --exclude 'tsconfig.tsbuildinfo' \
   ./ plex-server:~/wishlist/
 
 echo "3/4 Seeding data/wishlist.json on plex-server (preserving existing server data)..."
 rsync -az --ignore-existing data/ plex-server:~/wishlist/data/
 
-echo "4/4 Rebuilding and restarting web container on plex-server..."
-ssh plex-server 'cd ~/wishlist && docker compose -f deploy/docker-compose.yml up -d --build web'
+echo "4/4 Rebuilding and restarting web containers on plex-server..."
+ssh plex-server 'cd ~/wishlist && docker compose -f deploy/docker-compose.yml up -d --build'
 
-echo "Deployed! Open http://plex-server:8089/"
+echo "Deployed!"
+echo "  Instance 1: http://plex-server:8089/"
+echo "  Instance 2: http://plex-server:8090/"

@@ -39,6 +39,9 @@ yarn-error.log*
 # vercel
 .vercel
 
+# secondary instance data
+/data-2
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
